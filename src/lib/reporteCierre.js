@@ -44,15 +44,15 @@ export function productosVendidos(ventas) {
 /* ---------- PDF ---------- */
 
 // Texto compatible con las fuentes estándar del PDF
-const limpiar = (t) => String(t ?? "").replace(/[  ]/g, " ").replace(/[–—]/g, "-").replace(/[^\x20-\xff\n]/g, "");
-const bs = (n) => limpiar("Bs " + r2(n).toLocaleString("es-BO", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
-const entero = (n) => limpiar(Number(n || 0).toLocaleString("es-BO"));
+export const limpiar = (t) => String(t ?? "").replace(/[  ]/g, " ").replace(/[–—]/g, "-").replace(/[^\x20-\xff\n]/g, "");
+export const bs = (n) => limpiar("Bs " + r2(n).toLocaleString("es-BO", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+export const entero = (n) => limpiar(Number(n || 0).toLocaleString("es-BO"));
 const hora = (ts) => limpiar(new Date(ts).toLocaleTimeString("es-BO", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }));
 
-const AZUL = [42, 120, 214];
-const TINTA = [11, 11, 11];
-const GRIS = [100, 99, 95];
-const FONDO = [244, 243, 239];
+export const AZUL = [42, 120, 214];
+export const TINTA = [11, 11, 11];
+export const GRIS = [100, 99, 95];
+export const FONDO = [244, 243, 239];
 
 export async function generarPdfCierre({ ventas, cierre, nombreNegocio = NEGOCIO.nombre }) {
   const [{ jsPDF }, { autoTable }] = await Promise.all([import("jspdf"), import("jspdf-autotable")]);

@@ -14,7 +14,7 @@ Se instala desde un enlace como una app (ícono en la pantalla, pantalla complet
 |---|---|
 | **Caja** | Apertura con el efectivo inicial. Botón grande para escanear con la cámara (o buscar por nombre), carrito, cobro en efectivo, QR o tarjeta con cálculo del cambio. Los códigos no registrados se pueden dar de alta en el momento. |
 | **Productos** | Inventario con foto, categoría, precio, costo y stock. Aviso de **stock bajo** cuando un producto llega a su mínimo. |
-| **Dashboard** | Ventas, ganancia, número de ventas y ticket promedio de **Hoy, Semana (lunes a domingo), Mes y Año**, comparados con el periodo anterior. Gráfico por hora, día o mes, más vendidos, formas de pago, stock bajo y últimas ventas (con anulación). |
+| **Dashboard** | Ventas, ganancia, número de ventas y ticket promedio de **Hoy, Semana (lunes a domingo), Mes y Año**, comparados con el periodo anterior. Gráfico por hora, día o mes, más vendidos, formas de pago, stock bajo y últimas ventas (con anulación). **Exportar PDF** del periodo que se está viendo. |
 | **Cierre** | Cierre de caja con arqueo del efectivo (total o por billetes y monedas), sobrante o faltante y reporte PDF. Exportación de todas las ventas a Excel. **Copia de seguridad** y restauración. |
 
 ## Cómo se guardan los datos

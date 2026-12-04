@@ -73,7 +73,7 @@ export function resumen(ventas) {
 
 /** Serie para el gráfico: por hora (hoy), por día (semana y mes) o por mes (año). */
 export function serie(rango, ventas, p) {
-  const punto = (etiqueta, detalle, vs) => ({ etiqueta, detalle, total: r2(vs.reduce((a, v) => a + (v.total || 0), 0)) });
+  const punto = (etiqueta, detalle, vs) => ({ etiqueta, detalle, n: vs.length, total: r2(vs.reduce((a, v) => a + (v.total || 0), 0)) });
   if (rango === "hoy") {
     const horas = ventas.map((v) => v.hora);
     const h0 = Math.min(7, ...horas), h1 = Math.max(21, ...horas);

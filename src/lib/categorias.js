@@ -7,7 +7,7 @@
  *  - Abarrotes ............ arroz, fideo, avena, maicena, aceite, salsa soya, flan, gelatina
  *  - Café y té ............ café (vidrio, sachets, bote), té en saquitos
  *  - Enlatados ............ choclo, atún, sardina
- *  - Galletas y panetones . galletas (varios tipos), budines, panetones
+ *  - Panadería ............ galletas (varios tipos), budines, panetones
  *  - Golosinas ............ golosinas, chupetes en palito, chocolate en barra, masticables
  *  - Snacks ............... nachos, papas fritas
  *  - Bebidas .............. soda, jugos
@@ -20,7 +20,7 @@ export const CATEGORIAS = [
   "Abarrotes",
   "Café y té",
   "Enlatados",
-  "Galletas y panetones",
+  "Panadería",
   "Golosinas",
   "Snacks",
   "Bebidas",

@@ -354,4 +354,6 @@ kbd{font:600 11px/1 system-ui,sans-serif;padding:3px 6px;border-radius:6px;backg
 .actualizacion .btn{min-height:38px;padding:6px 12px;font-size:14px}
 @media(max-width:719px){.actualizacion{left:12px;right:12px;bottom:84px}}
 @media (prefers-reduced-motion: reduce){.actualizacion{animation:fade 180ms ease}}
-.dash-periodo{margin:8px 2px 0;font-size:13px}
+.dash-periodo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 2px 0}
+.dash-periodo .sub{margin:0;font-size:13px}
+.btn-pdf{min-height:38px;padding:6px 12px;font-size:14px;flex-shrink:0}

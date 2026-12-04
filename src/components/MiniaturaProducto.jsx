@@ -1,4 +1,4 @@
-import { Bath, Beer, Candy, Coffee, Cookie, CupSoda, Fish, Package, Popcorn, SprayCan, Wheat } from "lucide-react";
+import { Bath, Beer, Candy, Coffee, Croissant, CupSoda, Fish, Package, Popcorn, SprayCan, Wheat } from "lucide-react";
 import { categoriaDe } from "../lib/categorias";
 
 /** Ícono que representa cada categoría cuando el producto no tiene foto. */
@@ -6,7 +6,7 @@ const ICONOS = {
   "Abarrotes": Wheat,
   "Café y té": Coffee,
   "Enlatados": Fish,
-  "Galletas y panetones": Cookie,
+  "Panadería": Croissant,
   "Golosinas": Candy,
   "Snacks": Popcorn,
   "Bebidas": CupSoda,

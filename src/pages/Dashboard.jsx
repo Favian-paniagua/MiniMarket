@@ -3,10 +3,12 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { db } from "../db/database";
 import { anularVenta } from "../db/repositorio";
-import { dinero } from "../lib/formato";
+import { dinero, claveDia } from "../lib/formato";
+import { descargar } from "../lib/descargar";
+import { NEGOCIO } from "../config/negocio";
 import { RANGOS, METODOS, periodo, nombrePeriodo, entre, resumen, serie, masVendidos, porMetodo } from "../lib/estadisticas";
 import { useAvisos } from "../components/Avisos";
-import { ArrowDown, ArrowUp, CircleCheck, TriangleAlert } from "lucide-react";
+import { ArrowDown, ArrowUp, CircleCheck, FileDown, TriangleAlert } from "lucide-react";
 import { EsqueletoDashboard } from "../components/Esqueletos";
 
 function Variacion({ actual, anterior, etiqueta }) {
@@ -31,6 +33,7 @@ function TooltipVentas({ active, payload }) {
 export default function Dashboard() {
   const { avisar, confirmar } = useAvisos();
   const [rango, setRango] = useState("hoy");
+  const [exportando, setExportando] = useState(false);
   const p = useMemo(() => periodo(rango), [rango]);
 
   // Se cargan el periodo actual y el anterior (para comparar)
@@ -53,6 +56,24 @@ export default function Dashboard() {
 
   const bajos = productos.filter((x) => (x.stock || 0) <= (x.minimo || 0)).sort((a, b) => (a.stock || 0) - (b.stock || 0)).slice(0, 10);
 
+  /** PDF del periodo que se está viendo (Hoy, Semana, Mes o Año). */
+  async function exportarPdf() {
+    if (!ventas) return;
+    setExportando(true);
+    try {
+      const [{ generarPdfPeriodo }, cierres] = await Promise.all([
+        import("../lib/reportePeriodo"),
+        db.cierres.where("ts").between(p.inicio.getTime(), p.fin.getTime(), true, false).toArray(),
+      ]);
+      const titulo = nombrePeriodo(rango, p);
+      const blob = await generarPdfPeriodo({ rango, p, titulo, ventas, cierres });
+      descargar(`${NEGOCIO.archivo}-reporte-${rango}-${claveDia(p.inicio)}.pdf`, blob);   // rango: hoy, semana, mes, anio
+      avisar("Reporte PDF descargado", 2500);
+    } catch (e) {
+      avisar("No se pudo crear el PDF: " + e.message, 4500);
+    } finally { setExportando(false); }
+  }
+
   async function anular(v) {
     const ok = await confirmar("¿Anular esta venta?", `Se borrará la venta de ${dinero(v.total)} y se devolverán los productos al stock.`, { boton: "Anular venta", peligro: true });
     if (!ok) return;
@@ -72,7 +93,13 @@ export default function Dashboard() {
           <button key={r.id} role="tab" aria-selected={rango === r.id} className={"chip" + (rango === r.id ? " on" : "")} onClick={() => setRango(r.id)}>{r.nombre}</button>
         ))}
       </div>
-      <p className="sub dash-periodo">{nombrePeriodo(rango, p)}</p>
+      <div className="dash-periodo">
+        <p className="sub">{nombrePeriodo(rango, p)}</p>
+        <button className="btn ghost btn-pdf" onClick={exportarPdf} disabled={exportando || !ventas}
+          aria-label={`Exportar el reporte de ${RANGOS.find((r) => r.id === rango).nombre.toLowerCase()} en PDF`}>
+          {exportando ? <span className="spin" /> : <FileDown size={16} />} Exportar PDF
+        </button>
+      </div>
 
       <div className="kpis mt">
         <div className="card kpi"><div className="k">Ventas</div><div className="v num">{dinero(A.total)}</div><Variacion actual={A.total} anterior={B.total} etiqueta={p.etiquetaPrev} /></div>
