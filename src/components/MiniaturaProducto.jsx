@@ -1,15 +1,18 @@
-import { Bath, Cookie, Croissant, CupSoda, Milk, Package, Soup, SprayCan } from "lucide-react";
+import { Bath, Beer, Candy, Coffee, Cookie, CupSoda, Fish, Package, Popcorn, SprayCan, Wheat } from "lucide-react";
 import { categoriaDe } from "../lib/categorias";
 
 /** Ícono que representa cada categoría cuando el producto no tiene foto. */
 const ICONOS = {
-  "Lácteos": Milk,
-  "Limpieza": SprayCan,
+  "Abarrotes": Wheat,
+  "Café y té": Coffee,
+  "Enlatados": Fish,
+  "Galletas y panetones": Cookie,
+  "Golosinas": Candy,
+  "Snacks": Popcorn,
   "Bebidas": CupSoda,
-  "Cuidado personal": Bath,
-  "Snacks": Cookie,
-  "Panadería": Croissant,
-  "Alimentos": Soup,
+  "Bebidas alcohólicas": Beer,
+  "Limpieza": SprayCan,
+  "Higiene personal": Bath,
   "Otros": Package,
 };
 
