@@ -21,8 +21,10 @@ export default defineConfig({
         scope: "./",
         display: "standalone",
         orientation: "portrait",
-        background_color: "#ffffff",
-        theme_color: "#2a78d6",
+        // Pantalla de carga y barras del sistema oscuras, como la app en modo oscuro.
+        // Si el celular está en modo claro, el index.html cambia las barras al color claro al abrir.
+        background_color: "#121211",
+        theme_color: "#121211",
         icons: [
           { src: "iconos/icon-192.png", sizes: "192x192", type: "image/png" },
           { src: "iconos/icon-512.png", sizes: "512x512", type: "image/png" },
